@@ -18,6 +18,10 @@ RUN chmod 700 /home/jenkins/.ssh
 RUN curl -1sLf 'https://dl.cloudsmith.io/public/tofuutils/tenv/setup.deb.sh' | bash
 RUN apt-get update && apt-get install -y tenv
 
+# Install Terraform version
+ARG TERRAFORM_VERSION=1.13.4
+RUN tenv tf install ${TERRAFORM_VERSION}
+
 # Create system-wide Java symlinks
 RUN ln -s /usr/local/openjdk-21/bin/java /usr/local/bin/java
 RUN ln -s /usr/local/openjdk-21/bin/javac /usr/local/bin/javac

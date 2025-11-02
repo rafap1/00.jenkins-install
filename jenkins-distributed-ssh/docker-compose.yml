@@ -15,7 +15,10 @@ services:
       - agent
 
   agent:
-    build: ./jenkins-agent
+    build:
+      context: ./jenkins-agent
+      args:
+        TERRAFORM_VERSION: ${TERRAFORM_VERSION:-1.13.4}
     environment:
       - JENKINS_USER=jenkins
     volumes:
