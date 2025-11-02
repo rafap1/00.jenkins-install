@@ -1,0 +1,27 @@
+services:
+  controller:
+    build: ./jenkins-controller
+    container_name: jenkins-controller
+    ports:
+      - "8080:8080"
+      - "50000:50000"
+    environment:
+      - JENKINS_ADMIN_USER=${JENKINS_ADMIN_USER}
+      - JENKINS_ADMIN_PASS=${JENKINS_ADMIN_PASS}
+    volumes:
+      - jenkins_data:/var/jenkins_home
+      - ./ssh/id_rsa:/var/jenkins_home/.ssh/id_rsa:ro
+    depends_on:
+      - agent
+
+  agent:
+    build: ./jenkins-agent
+    environment:
+      - JENKINS_USER=jenkins
+    volumes:
+      - ./ssh/id_rsa.pub:/home/jenkins/.ssh/authorized_keys:ro
+    expose:
+      - "22"
+
+volumes:
+  jenkins_data:
